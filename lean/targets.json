@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Prove that for every $r\\in\\mathbb N$ there is an ordinary polynomial $P_r\\in\\mathbb Z[X]$ such that for every $n\\in\\mathbb N$ the following identity holds in $\\mathbb Q$.\n\n$$\n2^{4n} P_r(n) = 2^r W_{2r}(n).\n$$\n\nIn other words, for each $r$ the normalized even moment $2^{r-4n}W_{2r}(n)$ agrees at every natural argument with a single polynomial whose monomial coefficients are integers.",
+          "statement": "Prove that for every $r\\in\\mathbb N$ there exists one polynomial $P_r\\in\\mathbb Z[X]$ such that, for every $n\\in\\mathbb N$, the following identity holds in $\\mathbb Q$.\n\n$$\n2^{4n}P_r(n)=2^r W_{2r}(n).\n$$\n\nEquivalently, for fixed $r$, the function $n\\mapsto 2^{r-4n}W_{2r}(n)$ is represented on all of $\\mathbb N$ by a polynomial whose monomial coefficients are integers.",
           "title": "Brent–Ohtsuka–Osborn–Prodinger conjecture on integer coefficients of even double binomial moments",
-          "value": "The conjecture identifies a uniform normalization under which every even double binomial moment has ordinary integer coefficients. It strengthens the coefficient integrality proved in Theorem 9 by a factor of $2^r$."
+          "value": "The conjecture gives a single integer-coefficient polynomial for each even order. Compared with Theorem 9, it divides the normalization by two raised to half the order and asserts that every monomial coefficient is still an integer."
         },
         "zh": {
-          "statement": "证明对每个 $r\\in\\mathbb N$，都存在一个多项式 $P_r\\in\\mathbb Z[X]$，使得对每个 $n\\in\\mathbb N$，下式在 $\\mathbb Q$ 中成立。\n\n$$\n2^{4n} P_r(n) = 2^r W_{2r}(n).\n$$\n\n也就是说，固定 $r$ 后，归一化偶阶矩 $2^{r-4n}W_{2r}(n)$ 在所有自然数处都等于同一个多项式的取值，且该多项式的单项式系数全为整数。",
+          "statement": "证明对每个 $r\\in\\mathbb N$，都存在一个多项式 $P_r\\in\\mathbb Z[X]$，使得对每个 $n\\in\\mathbb N$，下式在 $\\mathbb Q$ 中成立。\n\n$$\n2^{4n}P_r(n)=2^r W_{2r}(n).\n$$\n\n等价地，固定 $r$ 后，函数 $n\\mapsto 2^{r-4n}W_{2r}(n)$ 在整个 $\\mathbb N$ 上由同一个多项式给出，且该多项式的单项式系数均为整数。",
           "title": "Brent、Ohtsuka、Osborn 和 Prodinger 关于偶阶二项式双重矩整系数的猜想",
-          "value": "该猜想给出对所有偶阶二项式双重矩统一适用的归一化，使所得多项式的单项式系数均为整数。相对原文定理 9，它将归一化因子再除以 $2^r$。"
+          "value": "该猜想对每个偶阶给出一个整系数多项式。相对定理 9，它将归一化因子再除以一个二的幂（指数为阶数的一半），并断言各单项式系数仍为整数。"
         }
       },
       "source": {
@@ -31,11 +31,11 @@
           "Judy-anne H. Osborn",
           "Helmut Prodinger"
         ],
-        "locator": "§3.3, printed p. 10, paragraph immediately following Theorem 9.",
+        "locator": "JIS 19 (2016), Article 16.3.7, §3.3, printed p. 10, paragraph immediately after Theorem 9, sentence ending “We leave this as a conjecture.” Locator from the preserved transcription.",
         "path": "README.md",
-        "prior_credit": "Theorem 9 gives integer coefficients for $2^{2r-4n}W_{2r}(n)$. The four authors conjecture integer coefficients with the factor $2^{r-4n}$. The cited Trureturing theorem proves this stronger normalization by counting two-colour partitions and using the powers of two in their falling-factorial weights.",
-        "revision": "d369a8df57281c7ff8a6ee3568cafc034d66f3aa",
-        "sha256": "defd87b80a3f7d9491909a7aef83ee7decfd64ba7123faf820cb183136c65be9"
+        "prior_credit": "The preserved excerpt credits Theorem 9 with the coefficient integrality of the weaker normalization. The four authors conjecture that the coefficients remain integers after dividing that normalization by two raised to half the even order. The cited Trureturing theorem proves this stronger claim for every even order and every natural argument.\n\n留存摘录指出，定理 9 蕴含较弱归一化下的整系数性。四位作者猜测，若将该归一化因子再除以一个二的幂（指数为阶数的一半），系数仍为整数。所引 Trureturing 定理证明了对所有偶阶和所有自然数取值均成立的这一命题。",
+        "revision": "3b01c61bddfd42afb7c2006613bc263efdb0abb3",
+        "sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57"
       },
       "state": "preparing",
       "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
