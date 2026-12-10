@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191042-B278-BrentEvenDoubleBinomialMomentIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every $r\\in\\mathbb N$ there is an ordinary polynomial $P_r\\in\\mathbb Z[X]$ such that for every $n\\in\\mathbb N$ the following identity holds in $\\mathbb Q$.\n\n$$\n2^{4n} P_r(n) = 2^r W_{2r}(n).\n$$\n\nIn other words, for each $r$ the normalized even moment $2^{r-4n}W_{2r}(n)$ agrees at every natural argument with a single polynomial whose monomial coefficients are integers.",
+          "title": "Brent–Ohtsuka–Osborn–Prodinger conjecture on integer coefficients of even double binomial moments",
+          "value": "The conjecture identifies a uniform normalization under which every even double binomial moment has ordinary integer coefficients. It strengthens the coefficient integrality proved in Theorem 9 by a factor of $2^r$."
+        },
+        "zh": {
+          "statement": "证明对每个 $r\\in\\mathbb N$，都存在一个多项式 $P_r\\in\\mathbb Z[X]$，使得对每个 $n\\in\\mathbb N$，下式在 $\\mathbb Q$ 中成立。\n\n$$\n2^{4n} P_r(n) = 2^r W_{2r}(n).\n$$\n\n也就是说，固定 $r$ 后，归一化偶阶矩 $2^{r-4n}W_{2r}(n)$ 在所有自然数处都等于同一个多项式的取值，且该多项式的单项式系数全为整数。",
+          "title": "Brent、Ohtsuka、Osborn 和 Prodinger 关于偶阶二项式双重矩整系数的猜想",
+          "value": "该猜想给出对所有偶阶二项式双重矩统一适用的归一化，使所得多项式的单项式系数均为整数。相对原文定理 9，它将归一化因子再除以 $2^r$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "§3.3, printed p. 10, paragraph immediately following Theorem 9.",
+        "path": "README.md",
+        "prior_credit": "Theorem 9 gives integer coefficients for $2^{2r-4n}W_{2r}(n)$. The four authors conjecture integer coefficients with the factor $2^{r-4n}$. The cited Trureturing theorem proves this stronger normalization by counting two-colour partitions and using the powers of two in their falling-factorial weights.",
+        "revision": "d369a8df57281c7ff8a6ee3568cafc034d66f3aa",
+        "sha256": "defd87b80a3f7d9491909a7aef83ee7decfd64ba7123faf820cb183136c65be9"
+      },
+      "state": "preparing",
+      "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
+    }
+  }
 }
