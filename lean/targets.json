@@ -24,6 +24,30 @@
           "value": "该猜想对每个偶阶给出一个整系数多项式。相对定理 9，它将归一化因子再除以一个二的幂（指数为阶数的一半），并断言各单项式系数仍为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers include zero. Each interval includes both endpoints, and both the out-of-range binomial convention and the value of the zeroth power are covered.",
+        "correspondence": {
+          "conclusion": "Choose one P in the ordinary integer polynomial ring for each r and require the cleared identity at every natural n.",
+          "correspondence": "The rational power $2^{4n}$ is nonzero at every natural n. Multiplication or division by it converts the original normalization and the Lean equality into one another.",
+          "definitions": "The original sum W uses two inclusive integer intervals, two shifted binomial factors, and the absolute difference of squares raised to the moment exponent.",
+          "hypotheses": "The quantified order parameter and argument range over all naturals, and the double sum uses the recorded zero conventions.",
+          "reviewer": "site-review-6RAnmLFg4jxSTFFims3clubnd1iXzQeSQMVhffKHTRc",
+          "scope": "The proposal covers the original all-even-order conjecture in §3.3. Theorem 9 and the four low-order cases motivate it. The odd-order evaluation in the preceding sections has its own theorem and corollary.",
+          "source_statement": "The journal’s §3.3 conjecture after the proof of Theorem 9 and four displayed even cases asks for integer coefficients of $2^{r-4n}W_{2r}(n)$."
+        },
+        "dependencies": "The frozen Lean file defines the binomial coefficient and W directly using Mathlib. A separately pinned upstream declaration proves the corresponding proposition.",
+        "domains": "The order and argument are natural, the summation indices and polynomial coefficients are integral, and the evaluated equality uses rational arithmetic.",
+        "evidence": {
+          "audit_sha256": "8a86e049b71fda78aed05266faa1612f268705ccbabc3cbe74634a5e4de8f854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f57b1d769feb3a0b254684fbdbc566d1e74b5ae9692856c897a123ef1c7d3b5d"
+        },
+        "nonvacuity": "The polynomial witness must be chosen for an order before testing every argument, including infinitely many positive arguments and the argument zero.",
+        "preparer": "site-publication-3b01c61bddfd42afb7c2006613bc263efdb0abb3",
+        "reviewer": "site-review-6RAnmLFg4jxSTFFims3clubnd1iXzQeSQMVhffKHTRc",
+        "source_sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57",
+        "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
+      },
       "source": {
         "authors": [
           "Richard P. Brent",
@@ -37,7 +61,7 @@
         "revision": "3b01c61bddfd42afb7c2006613bc263efdb0abb3",
         "sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
     }
   }
