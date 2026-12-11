@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both r=0 and n=0 are within the quantifiers. For r=0 the unweighted sum is 2^(4n), and at n=0 the conjectured equality gives P(0)=1 at order zero and P(0)=0 at positive even orders.",
+      "clause": "quantified-integrality",
+      "conclusion": "The positive proposition gives equality in ℚ between 2^(4n) times P(n) and 2^r times W_(2r)(n). Dividing by the nonzero rational power 2^(4n) recovers the conjectured normalization.",
+      "definitions": "Polynomial ℤ is the ordinary polynomial ring. Evaluation maps the integer coefficients and the natural argument into ℚ with Int.castRingHom and the natural cast.",
+      "dependencies": "The W definition supplies the exact weighted sum. Rational powers of the nonzero base 2 permit the normalization to be cleared for every n.",
+      "hypotheses": "The two natural-number binders are unrestricted. There is no positivity, degree, or moment-expansion premise.",
+      "nonvacuity": "For every order r the claim demands one polynomial with integer monomial coefficients and an identity at infinitely many natural arguments, including zero.",
+      "quantifiers": "The binder order is every natural r, then an integer polynomial P, then every natural n. The same P is evaluated at every n for that fixed r.",
+      "scope_and_credit": "The four journal authors propose the stronger coefficient claim after Theorem 9 and the four examples in §3.3. The pinned Trureturing theorem supplies the later positive proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included by Icc. For n=0 both indices are zero and there is one pair. For β=0 the weight there and at every other pair equals one.",
+      "clause": "double-moment",
+      "conclusion": "The Lean sums compute exactly W_β(n) as displayed. The outer target supplies β=2r when claiming the integer coefficient result.",
+      "definitions": "Both binomial factors have upper index 2n and shifted lower indices n+i and n+j. The weight is the βth power of the absolute value of the difference of the two squared indices.",
+      "dependencies": "Finset.Icc supplies each finite integer interval. Rational casts preserve the integer squares and allow ordinary rational absolute value and natural powers.",
+      "hypotheses": "Nonnegative n fixes the interval bounds and the upper binomial index. The natural exponent β gives a defined rational power at every pair of indices.",
+      "nonvacuity": "For each n there are (2n+1)² index pairs. For example at n=1 and β=2, pairs with one index zero and the other ±1 contribute positive weight.",
+      "quantifiers": "The definition takes β and n in ℕ. The two finite summation indices independently traverse the inclusive integer interval from −n to n.",
+      "scope_and_credit": "The double sum comes from the four authors’ equation labeled eq:Wrdef. The target uses its even exponents, and the paper gives an odd-moment recurrence separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two valid endpoint coefficients at k=0 and k=N are one, including the coincident endpoints for N=0. The adjacent out-of-range lower indices yield zero.",
+      "clause": "binomial-convention",
+      "conclusion": "The helper gives the ordinary binomial coefficient on 0 ≤ k ≤ N and value zero on k<0 or k>N. Nat.choose supplies the upper out-of-range zero.",
+      "definitions": "A nonnegative k is converted to a natural number for Nat.choose and its result is cast to ℚ. A negative k takes the explicit zero branch.",
+      "dependencies": "Int.toNat preserves the displayed nonnegative lower index, Nat.choose supplies the coefficient and its upper-range convention, and the cast preserves its value.",
+      "hypotheses": "For i and j in the stated interval the shifted lower indices lie between 0 and 2n. The helper implements the same convention outside those bounds.",
+      "nonvacuity": "At each n the endpoint terms use genuine binomial factors, including the value choose 0 0 = 1 in the sole pair of indices when n=0.",
+      "quantifiers": "The Lean helper allows every natural upper index N and every integer lower index k. It is evaluated at upper index 2n in both factors.",
+      "scope_and_credit": "The journal notation section states the out-of-range zero convention. Natural upper indices suffice for this moment because both factors use 2n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the sole index pair has two binomial factors equal to one and absolute difference zero. Thus W_0(0)=1 and W_β(0)=0 when β is positive.",
+      "clause": "zeroth-power",
+      "conclusion": "At β=0 all weights equal one. At positive β any pair whose squared indices agree contributes zero through the weight.",
+      "definitions": "The summand raises the rational absolute difference to a natural exponent. Natural power with exponent zero gives one even at base zero.",
+      "dependencies": "Mathlib’s natural power on ℚ supplies exponent-zero and positive-exponent behavior. The binomial helper still yields choose 0 0 = 1 at n=0.",
+      "hypotheses": "The stated convention applies to the zero base and zero exponent without requiring any condition separating i from j or separating their squares.",
+      "nonvacuity": "Pairs with equal squared indices occur for every n, so the zero-base case is exercised throughout the family including the one-term sum at n=0.",
+      "quantifiers": "β ranges over all naturals in the sum, and the outer universal r includes zero so that β=2r can be zero for every natural n.",
+      "scope_and_credit": "The journal notation section gives the zeroth-power convention, and §3.3 uses it at W₀. The fixed positive Lean claim includes r = 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f57b1d769feb3a0b254684fbdbc566d1e74b5ae9692856c897a123ef1c7d3b5d",
+  "repository": "lean4human/L4H-20261210-191042-B278-BrentEvenDoubleBinomialMomentIntegrality",
+  "reviewer_operation": "site-review-6RAnmLFg4jxSTFFims3clubnd1iXzQeSQMVhffKHTRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal §3.3 conjecture specifies ordinary integer coefficients for the normalized moment at every even order. The definition in §3 and the notation section fix both sums, the signed lower-index convention and the zeroth power. The frozen bilingual statement uses one integer polynomial per order and clears a nonzero rational denominator for all natural arguments. These obligations exhaust the authorial conjecture. Theorem 9 and its four examples establish context, and the preceding odd case has a separately stated recurrence and corollary.",
+  "source_digest": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57",
+  "target_id": "proposition"
+}

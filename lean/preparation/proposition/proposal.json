@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every $r\\in\\mathbb N$ there exists one polynomial $P_r\\in\\mathbb Z[X]$ such that, for every $n\\in\\mathbb N$, the following identity holds in $\\mathbb Q$.\n\n$$\n2^{4n}P_r(n)=2^r W_{2r}(n).\n$$\n\nEquivalently, for fixed $r$, the function $n\\mapsto 2^{r-4n}W_{2r}(n)$ is represented on all of $\\mathbb N$ by a polynomial whose monomial coefficients are integers.",
+      "id": "quantified-integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, ∃ P : Polynomial ℤ, ∀ n : ℕ,\n    (2 : ℚ) ^ (4 * n) * P.eval₂ (Int.castRingHom ℚ) (n : ℚ) =\n      (2 : ℚ) ^ r * brentEvenMomentW (2 * r) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $\\mathbb N=\\{0,1,2,\\ldots\\}$. For $\\beta,n\\in\\mathbb N$, define the double binomial moment by\n\n$$\nW_\\beta(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert i^2-j^2\\rvert^\\beta.\n$$\n\nBoth indices range over integers, including both endpoints.",
+      "id": "double-moment",
+      "lean_fragment": "noncomputable def brentEvenMomentW (β n : ℕ) : ℚ :=\n  ∑ i ∈ Icc (-(n : ℤ)) n, ∑ j ∈ Icc (-(n : ℤ)) n,\n    brentEvenMomentBinomial (2 * n) (n + i) *\n      brentEvenMomentBinomial (2 * n) (n + j) * |(i : ℚ) ^ 2 - (j : ℚ) ^ 2| ^ β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\in\\mathbb N$ and $k\\in\\mathbb Z$, if $k<0$ or $k>N$, use $\\binom{N}{k}=0$.",
+      "id": "binomial-convention",
+      "lean_fragment": "noncomputable def brentEvenMomentBinomial (N : ℕ) (k : ℤ) : ℚ :=\n  if 0 ≤ k then (N.choose k.toNat : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $0^0=1$.",
+      "id": "zeroth-power",
+      "lean_fragment": "|(i : ℚ) ^ 2 - (j : ℚ) ^ 2| ^ β",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b01c61bddfd42afb7c2006613bc263efdb0abb3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement specifies one ordinary polynomial with integer coefficients for each order and an identity at every natural argument. It writes the normalization as a cleared rational equality and includes both zero indices.",
+      "credit": "Richard P. Brent, Hideyuki Ohtsuka, Judy-anne H. Osborn and Helmut Prodinger posed the conjecture in journal §3.3 after the proof of Theorem 9 and the four displayed examples. The cited Trureturing theorem supplies the later Lean proof.",
+      "motivation": "Theorem 9 yielded integer coefficients after scaling the even double binomial moment by a power of two whose exponent is the moment order minus four times the natural-number argument. The small cases suggested that dividing this scaling factor by two raised to half the moment order would still yield integer coefficients.",
+      "statement": "Prove that for every $r\\in\\mathbb N$ there exists one polynomial $P_r\\in\\mathbb Z[X]$ such that, for every $n\\in\\mathbb N$, the following identity holds in $\\mathbb Q$.\n\n$$\n2^{4n}P_r(n)=2^r W_{2r}(n).\n$$\n\nEquivalently, for fixed $r$, the function $n\\mapsto 2^{r-4n}W_{2r}(n)$ is represented on all of $\\mathbb N$ by a polynomial whose monomial coefficients are integers.",
+      "title": "Brent–Ohtsuka–Osborn–Prodinger conjecture on integer coefficients of even double binomial moments"
+    },
+    "zh": {
+      "contribution": "冻结题面为每个偶阶统一选取一个整系数多项式，要求它在所有自然数处满足清除分母后的有理数等式。阶参数和取值参数都涵盖零。",
+      "credit": "Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger 在期刊第 3.3 节定理 9 的证明及四个偶阶算例之后提出猜想。固定引文所列 Trureturing 定理给出后续 Lean 证明。",
+      "motivation": "原文定理 9 表明，将偶阶双重二项矩乘以一个二的幂，所得多项式的系数为整数。这个幂的指数为矩的阶数减去取值参数的四倍。低阶例子启发四位作者猜想，将归一化因子再除以二的幂（指数为阶数的一半）后，所得多项式的系数仍为整数。",
+      "statement": "证明对每个 $r\\in\\mathbb N$，都存在一个多项式 $P_r\\in\\mathbb Z[X]$，使得对每个 $n\\in\\mathbb N$，下式在 $\\mathbb Q$ 中成立。\n\n$$\n2^{4n}P_r(n)=2^r W_{2r}(n).\n$$\n\n等价地，固定 $r$ 后，函数 $n\\mapsto 2^{r-4n}W_{2r}(n)$ 在整个 $\\mathbb N$ 上由同一个多项式给出，且该多项式的单项式系数均为整数。",
+      "title": "Brent、Ohtsuka、Osborn 和 Prodinger 关于偶阶二项式双重矩整系数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191042-B278-BrentEvenDoubleBinomialMomentIntegrality",
+  "review_scope": {
+    "boundary_cases": "The quantifiers include zero. Each interval includes both endpoints, and both the out-of-range binomial convention and the value of the zeroth power are covered.",
+    "correspondence": {
+      "conclusion": "Choose one P in the ordinary integer polynomial ring for each r and require the cleared identity at every natural n.",
+      "correspondence": "The rational power $2^{4n}$ is nonzero at every natural n. Multiplication or division by it converts the original normalization and the Lean equality into one another.",
+      "definitions": "The original sum W uses two inclusive integer intervals, two shifted binomial factors, and the absolute difference of squares raised to the moment exponent.",
+      "hypotheses": "The quantified order parameter and argument range over all naturals, and the double sum uses the recorded zero conventions.",
+      "reviewer": "site-review-6RAnmLFg4jxSTFFims3clubnd1iXzQeSQMVhffKHTRc",
+      "scope": "The proposal covers the original all-even-order conjecture in §3.3. Theorem 9 and the four low-order cases motivate it. The odd-order evaluation in the preceding sections has its own theorem and corollary.",
+      "source_statement": "The journal’s §3.3 conjecture after the proof of Theorem 9 and four displayed even cases asks for integer coefficients of $2^{r-4n}W_{2r}(n)$."
+    },
+    "dependencies": "The frozen Lean file defines the binomial coefficient and W directly using Mathlib. A separately pinned upstream declaration proves the corresponding proposition.",
+    "domains": "The order and argument are natural, the summation indices and polynomial coefficients are integral, and the evaluated equality uses rational arithmetic.",
+    "nonvacuity": "The polynomial witness must be chosen for an order before testing every argument, including infinitely many positive arguments and the argument zero.",
+    "preparer": "site-publication-3b01c61bddfd42afb7c2006613bc263efdb0abb3",
+    "reviewer": "site-review-6RAnmLFg4jxSTFFims3clubnd1iXzQeSQMVhffKHTRc",
+    "source_sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57",
+    "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard P. Brent",
+      "Hideyuki Ohtsuka",
+      "Judy-anne H. Osborn",
+      "Helmut Prodinger"
+    ],
+    "locator": "JIS 19 (2016), Article 16.3.7, §3.3, printed p. 10, paragraph immediately after Theorem 9, sentence ending “We leave this as a conjecture.” Locator from the preserved transcription.",
+    "path": "README.md",
+    "prior_credit": "The preserved excerpt credits Theorem 9 with the coefficient integrality of the weaker normalization. The four authors conjecture that the coefficients remain integers after dividing that normalization by two raised to half the even order. The cited Trureturing theorem proves this stronger claim for every even order and every natural argument.\n\n留存摘录指出，定理 9 蕴含较弱归一化下的整系数性。四位作者猜测，若将该归一化因子再除以一个二的幂（指数为阶数的一半），系数仍为整数。所引 Trureturing 定理证明了对所有偶阶和所有自然数取值均成立的这一命题。",
+    "revision": "3b01c61bddfd42afb7c2006613bc263efdb0abb3",
+    "sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57"
+  },
+  "source_digest": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57",
+  "sources": {
+    "README.md": {
+      "sha256": "f833e70df378f46dde8337ae88e57bea8e0a7e29e03b856d182bee4fd9aa6a57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- Binomial coefficients with zero outside the valid range of lower indices. -/\nnoncomputable def brentEvenMomentBinomial (N : ℕ) (k : ℤ) : ℚ :=\n  if 0 ≤ k then (N.choose k.toNat : ℚ) else 0\n\n/-- The double binomial moment over both inclusive integer intervals. -/\nnoncomputable def brentEvenMomentW (β n : ℕ) : ℚ :=\n  ∑ i ∈ Icc (-(n : ℤ)) n, ∑ j ∈ Icc (-(n : ℤ)) n,\n    brentEvenMomentBinomial (2 * n) (n + i) *\n      brentEvenMomentBinomial (2 * n) (n + j) * |(i : ℚ) ^ 2 - (j : ℚ) ^ 2| ^ β\n\n/-- For each even order, one ordinary integer polynomial works at every natural argument. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, ∃ P : Polynomial ℤ, ∀ n : ℕ,\n    (2 : ℚ) ^ (4 * n) * P.eval₂ (Int.castRingHom ℚ) (n : ℚ) =\n      (2 : ℚ) ^ r * brentEvenMomentW (2 * r) n\n",
+    "state": "preparing",
+    "target_digest": "20405e82fd047baa21fcaebe43f0f8574bd495f9eea8313d7e7ef0d4daebd0ef"
+  },
+  "target_id": "proposition"
+}
